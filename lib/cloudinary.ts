@@ -225,6 +225,16 @@ export function getFullUrl(fileUrl: string, _publicId: string, _type: ResourceTy
   return fileUrl
 }
 
+/**
+ * URL que fuerza la descarga del archivo (en vez de abrirlo en el navegador).
+ * fl_attachment hace que Cloudinary responda con Content-Disposition: attachment,
+ * así funciona aunque el archivo sea de otro origen (el atributo download no lo permite).
+ */
+export function getDownloadUrl(fileUrl: string): string {
+  if (!fileUrl.includes('res.cloudinary.com') || fileUrl.includes('/fl_attachment')) return fileUrl
+  return fileUrl.replace('/upload/', '/upload/fl_attachment/')
+}
+
 // ── Validación ────────────────────────────────────────────────────
 
 /**
